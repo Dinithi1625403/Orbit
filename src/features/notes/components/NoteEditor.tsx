@@ -8,15 +8,15 @@ import { useAppDispatch, useAppSelector } from '../../../store/hooks';
 import { useTheme } from '../../../theme';
 import { selectPersonalNote } from '../notesSelectors';
 import { changeNotes } from '../services/notesActions';
-import { matchesNotesSession, NOTE_LIMIT, type NoteTarget } from '../notesTypes';
+import { matchesNotesSession, NOTE_LIMIT, type NoteTarget, type NotesRootState } from '../notesTypes';
 
 export default function NoteEditor({ target, editable }: { target: NoteTarget; editable: boolean }) {
  const { colors, ui, isDark } = useTheme();
-  const dispatch = useAppDispatch();
+  const dispatch = useAppDispatch() as unknown as (action: ReturnType<typeof changeNotes>) => { unwrap(): Promise<any> };
   const navigation = useNavigation();
-  const note = useAppSelector((state) => selectPersonalNote(state, target.articleId));
-  const busy = useAppSelector((state) => state.notes.busy);
-  const active = useAppSelector((state) => matchesNotesSession(state, target));
+  const note = useAppSelector((state) => selectPersonalNote(state as unknown as NotesRootState, target.articleId));
+  const busy = useAppSelector((state) => (state as unknown as NotesRootState).notes.busy);
+  const active = useAppSelector((state) => matchesNotesSession(state as unknown as NotesRootState, target));
   const [draft, setDraft] = useState(note);
   const [editing, setEditing] = useState(true);
   const [feedback, setFeedback] = useState('');

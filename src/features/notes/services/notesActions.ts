@@ -25,7 +25,7 @@ export const changeNotes = createAsyncThunk<Commit, NotesChange, {
         const existing = entries[change.articleId];
         if (!existing && Object.keys(entries).length >= ENTRY_LIMIT) throw new Error('Your Notes collection holds 100 articles. Delete an unused entry before adding another.');
         const now = new Date().toISOString();
-        const entry = existing ? { ...existing, photos: [...existing.photos] } : {
+        const entry: NonNullable<typeof existing> = existing ? { ...existing, photos: [...existing.photos] } : {
           articleId: change.articleId,
           title: state.favourites.articles.find((article) => article.id === change.articleId)?.title || `Article ${change.articleId}`,
           note: '', photos: [], updatedAt: now,
