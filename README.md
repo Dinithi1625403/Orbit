@@ -1,8 +1,8 @@
 # Orbit — Space & Science
 
-Orbit is my IN3210 Mobile Applications Development Assignment 2 project. It lets users browse space news, save favourite articles and attach personal notes and photos.
+Orbit is a mobile app for exploring space and science news. Browse the latest articles, read their summaries and save your favourite discoveries in one place.
 
-My last index digit is **2**, so the domain is **Space & Science**. My second-last digit is **4**, so the required twist is **Personal Notes & Photos**.
+Add your own thoughts and photos to saved articles, revisit them in Notes and keep your collection organised with search and filters. Orbit also includes a personal profile and a choice of light or dark mode.
 
 ## Features
 
@@ -24,15 +24,15 @@ Expo 58, React Native 0.88, React 19, TypeScript, React Navigation 7, Redux Tool
 Use Node.js 22, npm and an Android/iOS device with an Expo client compatible with **SDK 58**, or a compatible development build. Login and live news require internet. No API key or .env file is needed.
 
 ```sh
-git clone https://github.com/Dinithi1625403/SpaceVerse.git
-cd SpaceVerse
+git clone --branch dev https://github.com/Dinithi1625403/Orbit.git
+cd Orbit
 npm ci
 npm start
 ```
 
 Connect the phone and computer to the same Wi-Fi network. On Android, scan the terminal QR code using a compatible Expo Go client. If there is an SDK mismatch, use a compatible client or development build. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
 
-The repository is named SpaceVerse; the application is named Orbit. `npm run android` opens an Android development target; it does not create a release APK. Install additional Expo packages with `npx expo install <package>`.
+`npm run android` opens an Android development target; it does not create a release APK. Install additional Expo packages with `npx expo install <package>`.
 
 ## Demo login
 
@@ -45,23 +45,23 @@ DummyJSON registration is simulated. The form is validated and submitted to `/us
 
 ### Login
 
-![Login screen](screenshots/sign-in.jpeg)
+<img src="screenshots/sign-in.jpeg" alt="Login screen" width="280" />
 
 ### Home
 
-![Home greeting, search and categories](screenshots/home.jpeg)
+<img src="screenshots/home.jpeg" alt="Home greeting, search and categories" width="280" />
 
 ### Details
 
-![Article summary and original article link](screenshots/discovery.jpeg)
+<img src="screenshots/discovery.jpeg" alt="Article summary and original article link" width="280" />
 
 ### Favourites
 
-![Saved article collection](screenshots/favourites.jpeg)
+<img src="screenshots/favourites.jpeg" alt="Saved article collection" width="280" />
 
 ### Notes
 
-![Notes screen with saved-content counts and filters](screenshots/notes.jpeg)
+<img src="screenshots/notes.jpeg" alt="Notes screen with saved-content counts and filters" width="280" />
 
 The current captures do not show a complete Home article card, the Details title/favourite toggle, or the saved note text and photo. The Notes image shows counts and controls only.
 
@@ -90,9 +90,17 @@ AsyncStorage saves favourites and notes metadata under account-specific keys, pl
 
 ## Key Decisions
 
-1. **Redux Toolkit and RTK Query:** My app needs favourites and notes to stay consistent across screens. Shared state and API hooks reduce repeated code and provide consistent request status. The trade-off is extra concepts such as reducers, middleware and caching. Query caching alone does not make the news feed fully available offline.
-2. **Feature-based folders:** Keeping each feature's screens, state, services and tests together makes the project easier to navigate. Shared controls and theme values can be reused. Features still depend on account and article information, so those connections need to stay clear.
-3. **Separate note metadata and photo files:** My app stores note text and photo references as JSON, while the actual photos are copied into document storage. This avoids relying on temporary picker files and keeps image data out of Redux. Metadata is saved before unused copies are removed, protecting saved attachments. The trade-off is extra cleanup logic and no cloud backup.
+### 1. Redux Toolkit and RTK Query
+
+My app needs to show the same favourites and notes on different screens. Redux Toolkit keeps this information in one place, so a change on one screen is reflected on the others. RTK Query handles fetching space news and provides loading, error and retry states without repeating the same request code. This makes the app easier to maintain, although understanding the store, actions and middleware adds some complexity.
+
+### 2. Organising the code by feature
+
+My project groups related code into features such as authentication, discovery, favourites and notes. This makes it easier for me to find a screen together with its state, services and tests when making a change. Common buttons, inputs and theme values are kept separately so different screens can reuse them. Some features still need information from others, so their connections must be handled carefully.
+
+### 3. Storing notes and photos separately
+
+My app saves note text and photo references in AsyncStorage, while the actual photos are copied into the app's document storage. This avoids putting large image data in Redux or JSON and keeps attachments available after the image picker closes. When a photo is removed, only the app's copy is deleted, leaving the gallery original untouched. This needs extra file cleanup code, and the saved content has no cloud backup.
 
 ## Testing
 
