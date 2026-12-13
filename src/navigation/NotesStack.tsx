@@ -1,4 +1,3 @@
-// Group the notes list, article selection, editor, and article details in one stack.
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import type { NotesStackParamList } from './types';
 import NotesScreen from '../features/notes/screens/NotesScreen';

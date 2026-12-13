@@ -1,4 +1,3 @@
-// Present a labeled count using shared panel and typography styles.
 import { Text, View } from 'react-native';
 import { useTheme } from '../theme';
 export default function StatCard({ value, label }: { value: number; label: string }) {

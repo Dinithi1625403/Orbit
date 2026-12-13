@@ -1,4 +1,3 @@
-// Expose the selected filter visually and through accessibility state.
 import { Pressable, Text } from 'react-native';
 import { useTheme } from '../theme';
 export default function FilterChip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {

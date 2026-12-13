@@ -1,4 +1,3 @@
-// Combine labeled input, inline validation, and optional password visibility controls.
 import { useState, type ComponentProps } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, type TextInputProps } from 'react-native';
 import { Feather } from '@expo/vector-icons';

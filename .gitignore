@@ -47,3 +47,11 @@ debug.log
 .env
 .env.*
 !.env.example
+
+# Generated build output and temporary files
+/build/
+/out/
+/tmp/
+/temp/
+*.log
+*.tmp

@@ -1,4 +1,3 @@
-// Pair a labeled search field with a clear action when a query is present.
 import { Pressable, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import AppInput from './AppInput';
